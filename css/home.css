@@ -712,3 +712,11 @@ html[data-theme="dark"] .work-card__media--agentui .agentui-img--dark { display:
 
 .work-card__media--designsystem { background:#cfeef3; }
 .work-card__media--designsystem > img { object-fit:cover; object-position:center; }
+
+/* More work: two columns on wide monitors too (the full-width row above is only for the home page) */
+@media (min-width:1760px) {
+  .work-secondary--grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:64px 40px; }
+  .work-secondary--grid .work-card--horizontal { display:block; grid-template-columns:none; gap:0; margin:0; padding:0; border:0; }
+  .work-secondary--grid .work-card--horizontal .work-card__media { aspect-ratio:16/10; }
+  .work-secondary--grid .work-card--horizontal .work-card__caption { padding:24px 0 0; }
+}
