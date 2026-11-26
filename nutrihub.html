@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme.js?v=2"></script>
+  <script src="js/clarity.js?v=cookieless-4" defer></script>
+  <title>Nutrihub — Brenda Linck</title>
+  <meta name="description" content="Mobile app design for Nutrihub, a nutrition app that brings goals, meals and daily check-ins together. Designed and handed off in one week.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=responsive-theme-1">
+  <link rel="stylesheet" href="css/layout.css?v=responsive-theme-2">
+  <link rel="stylesheet" href="css/case-new.css?v=case-layout-2">
+  <link rel="stylesheet" href="css/nutrihub.css?v=1">
+<link rel="icon" href="images/favicon.svg?v=b" type="image/svg+xml"><link rel="icon" href="images/favicon-32.png?v=b" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=b"><link rel="stylesheet" href="css/page-transition.css?v=3"><script src="js/page-transition.js?v=3"></script></head>
+<body class="nutri-case">
+
+<header class="sidebar">
+  <a href="index.html" class="sidebar__logo">blinck</a>
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    <a href="index.html#work"       class="sidebar__link">Work</a>
+    <a href="index.html#about"      class="sidebar__link">About</a>
+  </nav>
+  <div class="sidebar__bottom">
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode" style="position:relative">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+<section class="section case-intro" aria-labelledby="nutri-title">
+<a href="more-work.html" class="case-back">← More work</a>
+<div class="case-tags"><span class="case-tag">Health &amp; nutrition</span><span class="case-tag">Mobile app</span><span class="case-tag">One-week sprint</span></div>
+<h1 class="case-title" id="nutri-title">Today’s eating,<br> in one place.</h1>
+<p class="case-summary">Nutrihub is a mobile app that turns a nutrition plan into a daily routine: goals, meals, and how you feel. I had one week to design the pilot, from the first sign-up screen to daily tracking, and hand it off for development.</p>
+<div class="case-meta-row"><div class="case-meta-item"><span class="case-meta-label">Project</span><span class="case-meta-value">Nutrihub</span></div><div class="case-meta-item"><span class="case-meta-label">Focus</span><span class="case-meta-value">Mobile product &amp; interaction design</span></div><div class="case-meta-item"><span class="case-meta-label">Timeline</span><span class="case-meta-value">One week · pilot handoff</span></div></div>
+</section>
+
+<div class="section nutri-stage">
+<div class="nutri-phones nutri-phones--scroll">
+<figure><img src="images/nutrihub/welcome.png?v=en" alt="Nutrihub welcome screen with a smiling woman holding two juices, the Nutrihub logo, and buttons for existing and new users" width="430" height="932" fetchpriority="high"></figure>
+<figure><img src="images/nutrihub/today.png?v=en" alt="Nutrihub Today screen with the user’s goal, daily progress, goals, meals with calorie recommendations, and a mood check-in" width="430" height="985" fetchpriority="high"></figure>
+<figure><img src="images/nutrihub/goal-complete.png?v=en" alt="Celebration dialog with a trophy congratulating the user on completing a goal and offering to open the camera" width="430" height="985" fetchpriority="high"></figure>
+</div>
+<p class="case-body" style="margin-top:16px;font-size:var(--text-sm);color:var(--color-text-muted)">Welcome, Today, and goal completion.</p>
+</div>
+
+<section class="section case-cols-wide"><p class="case-section-label">The brief</p><div class="case-col-main case-content"><h2 class="case-h2">A whole product loop,<br>in a week.</h2><p class="case-body">A nutrition app has to do several jobs at once: learn who the person is, give them a plan, and make logging a meal feel easy enough to repeat every day.</p><p class="case-body">With a week to work, the pilot is organised as a complete loop rather than a single screen. It covers sign-up, onboarding, the daily home screen, weekly and monthly progress, a profile, meal logging, and goals.</p></div></section>
+
+<section class="section"><dl class="nutri-facts"><div><dt>to design and hand off the pilot</dt><dd>1 week</dd></div><div><dt>from sign-up to goals</dt><dd>8 flows</dd></div><div><dt>of onboarding, welcome to completion</dt><dd>21 screens</dd></div><div><dt>in the daily check-in</dt><dd>5 mood levels</dd></div></dl></section>
+
+<section class="section nutri-principles"><article><span class="case-section-label">01 / Onboarding</span><h3>One question at a time.</h3><p>Each step asks for a single thing, with a progress bar and one clear way forward, so a long setup never feels long.</p></article><article><span class="case-section-label">02 / Today</span><h3>Make today the home screen.</h3><p>The goal, daily progress, goals and meals sit on one screen, so opening the app answers “what do I do next?”.</p></article><article><span class="case-section-label">03 / Rewards</span><h3>Celebrate the small wins.</h3><p>Completing a goal opens a moment of recognition, with an invitation to capture the achievement.</p></article></section>
+
+<section class="section"><p class="case-section-label">Onboarding</p><h2 class="case-h2">Getting to know you,<br>one step at a time.</h2><div class="case-body-cols"><p class="case-body">The welcome screen sets the tone with a person and a promise, and offers separate paths for returning and new users.</p><p class="case-body">Sign-up then moves through short, single-question screens: questions like your goal and weight each get a full screen, a visible progress bar, and a round continue button in the same place every time.</p></div></section>
+<div class="section nutri-stage">
+<div class="nutri-phones nutri-phones--pair">
+<figure><img src="images/nutrihub/onboarding-goal.png?v=en2" alt="Onboarding step asking “What’s your goal?” with four answer options and a progress bar" width="430" height="932" loading="lazy"><figcaption>Choose an answer</figcaption></figure>
+<figure><img src="images/nutrihub/onboarding-weight.png?v=en2" alt="Onboarding step asking for weight in kilograms with a progress bar and a round continue button" width="430" height="932" loading="lazy"><figcaption>Type an answer</figcaption></figure>
+</div>
+</div>
+
+<section class="section case-cols-wide"><p class="case-section-label">Daily home</p><div class="case-col-main case-content"><h2 class="case-h2">Everything for today,<br>at a glance.</h2><p class="case-body">The Today screen opens with the person’s goal, “build muscle”, and how much of the day is done. Below it come the day’s goals, each with a short, encouraging line, and the meals of the day.</p><p class="case-body">Each meal shows a calorie recommendation and the time it was logged, or “Anytime” when it has no set time. Fasting appears as a meal of its own, with a recommendation of 0 kcal.</p></div></section>
+<div class="section nutri-stage">
+<div class="nutri-phones nutri-phones--scroll">
+<figure><img src="images/nutrihub/today.png?v=en" alt="Today screen with goal progress, goals, meals, and mood check-in" width="430" height="985" loading="lazy"><figcaption>Today</figcaption></figure>
+<figure><img src="images/nutrihub/food-diary.png?v=en" alt="Food diary sheet for lunch with an Add new entry button and a grid of meal photos" width="430" height="970" loading="lazy"><figcaption>Food diary</figcaption></figure>
+<figure><img src="images/nutrihub/goal-complete.png?v=en" alt="Goal completion dialog with a trophy, a congratulation message and an Open camera button" width="430" height="985" loading="lazy"><figcaption>Goal completed</figcaption></figure>
+</div>
+<figcaption>Today, the food diary, and goal completion. Tapping a meal opens its diary, where each entry is a photo.</figcaption>
+</div>
+
+<section class="section"><p class="case-section-label">Exploration</p><h2 class="case-h2">How are you feeling?<br>Two ways to ask.</h2><div class="case-body-cols"><p class="case-body">A daily mood check-in is part of the home screen, so I explored how to ask for it. One version keeps a row of five faces right on the dashboard. The other opens a bottom sheet with larger targets, labels, and an explicit Save button.</p><p class="case-body">The pilot keeps the compact row on Today, with each face labelled, so the check-in sits alongside meals and goals instead of interrupting them.</p></div></section>
+<div class="section nutri-stage">
+<div class="nutri-phones nutri-phones--scroll">
+<figure><img src="images/nutrihub/mood-inline.png?v=en" alt="Early Today screen with a row of five mood faces below the meals section" width="430" height="985" loading="lazy"><figcaption>Inline row</figcaption></figure>
+<figure><img src="images/nutrihub/mood-sheet.png?v=en" alt="Bottom sheet asking how the user felt today, with five mood faces and a disabled Save button" width="430" height="985" loading="lazy"><figcaption>Sheet, nothing chosen</figcaption></figure>
+<figure><img src="images/nutrihub/mood-sheet-selected.png?v=en" alt="Bottom sheet with a mood selected and an active Save button" width="430" height="985" loading="lazy"><figcaption>Sheet, mood chosen</figcaption></figure>
+</div>
+<figcaption>Exploration · Inline row versus bottom sheet for the daily mood check-in.</figcaption>
+</div>
+
+<section class="section case-cols-wide"><p class="case-section-label">Goals</p><div class="case-col-main case-content"><h2 class="case-h2">A moment to<br>mark the win.</h2><p class="case-body">When a goal is completed, a dialog congratulates the person and offers to open the camera, so the achievement can become part of their record.</p><p class="case-body">The same Today screen sits behind it, so the celebration stays connected to where the goal lives.</p></div></section>
+
+
+<div class="section case-nav-row">
+    <a href="design-system.html" class="case-nav-card case-nav-card--left"><span class="case-nav-dir">← Previous project</span><span class="case-nav-name">Design system</span></a>
+    <a href="more-work.html" class="case-nav-card case-nav-card--center"><span class="case-nav-dir">More work</span></a>
+    <a href="fyn.html" class="case-nav-card case-nav-card--right"><span class="case-nav-dir">Next project →</span><span class="case-nav-name">Find Your Nutritionist</span></a>
+</div>
+</main><script src="js/main.js?v=responsive-theme-1" defer></script></body></html>

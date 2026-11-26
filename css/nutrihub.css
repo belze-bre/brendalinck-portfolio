@@ -1,0 +1,42 @@
+/* Nutrihub case — phone screens on a warm stage that echoes the app's own palette. */
+.nutri-case .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.nutri-case .case-title{margin-top:32px}
+.nutri-case .case-summary{margin-top:24px}
+.nutri-case .case-meta-row{margin-top:40px}
+
+.nutri-stage{margin:0 auto;padding-block:24px 56px}
+.nutri-phones{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,3vw,40px);padding:clamp(24px,4vw,64px) clamp(14px,3vw,48px);background:#fbe9e3;border-radius:12px;overflow:hidden}
+.nutri-phones figure{flex:0 1 270px;min-width:0}
+.nutri-phones img{width:100%;height:auto;border-radius:9.3% / 4.3%;box-shadow:0 18px 44px -10px #7a2e2438,0 3px 10px #7a2e2414;background:#fef9f5}
+.nutri-phones figcaption{margin-top:14px;font-size:var(--text-sm);line-height:1.45;color:#6f4b45;text-align:center}
+.nutri-phones--pair figure{flex-basis:290px}
+.nutri-stage > figcaption{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;margin-top:16px;max-width:760px}
+
+.nutri-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.nutri-principles article{border-top:1px solid var(--color-border);padding-top:24px}
+.nutri-principles h3{font-size:var(--text-xl);margin:18px 0 12px;letter-spacing:-.025em}
+.nutri-principles p{color:var(--color-text-muted);font-size:var(--text-base);line-height:1.7}
+
+.nutri-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:8px 0}
+.nutri-facts div{border-top:1px solid var(--color-border);padding-top:16px}
+.nutri-facts dt{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:6px;line-height:1.5}
+.nutri-facts dd{font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:var(--weight-bold);letter-spacing:-.04em;line-height:1.1;order:-1}
+.nutri-facts div{display:flex;flex-direction:column}
+
+.nutri-case .case-body-cols + .nutri-stage{padding-top:32px}
+
+@media(max-width:900px){.nutri-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .nutri-principles{grid-template-columns:1fr;gap:24px}
+  .nutri-case .case-title br{display:none}
+  .nutri-phones{gap:10px;padding:20px 12px;border-radius:6px}
+  .nutri-phones figcaption{font-size:12px;margin-top:10px}
+  .nutri-phones--scroll{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .nutri-phones--scroll figure{flex:0 0 62%;scroll-snap-align:center}
+}
+
+/* Cover used by the "More work" card. */
+.work-card__media--nutrihub{display:flex;justify-content:center;align-items:flex-start;gap:3.5%;background:#fbe9e3;padding:clamp(22px,3.5vw,40px) 6% 0;overflow:hidden}
+.work-card__media--nutrihub img{width:30%;height:auto;object-fit:contain;object-position:top;border-radius:9.3% / 4.3%;flex-shrink:0;box-shadow:0 14px 32px -8px #7a2e2442}
+.work-card__media--nutrihub img:nth-child(2){transform:translateY(22px)}
+.work-card__media--nutrihub img:nth-child(1),.work-card__media--nutrihub img:nth-child(3){transform:translateY(6px)}

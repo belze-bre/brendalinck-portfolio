@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme.js?v=2"></script>
+  <script src="js/clarity.js?v=cookieless-4" defer></script>
+  <title>Design system — One way to build, and how not to</title>
+  <meta name="description" content="Owning a design system for a multi-module product: foundations, 33 documented components, 1,279 variants, 49 design tokens, a core Card component, and clear guidance on how to use and not use each one.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=responsive-theme-1">
+  <link rel="stylesheet" href="css/layout.css?v=responsive-theme-2">
+  <link rel="stylesheet" href="css/case-new.css?v=case-layout-2">
+  <link rel="stylesheet" href="css/design-system.css?v=9">
+<link rel="icon" href="images/favicon.svg?v=b" type="image/svg+xml"><link rel="icon" href="images/favicon-32.png?v=b" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=b"><link rel="stylesheet" href="css/page-transition.css?v=3"><script src="js/page-transition.js?v=3"></script></head>
+<body class="ds-page">
+
+<header class="sidebar">
+  <a href="index.html" class="sidebar__logo">blinck</a>
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    <a href="index.html#work"       class="sidebar__link">Work</a>
+    <a href="index.html#about"      class="sidebar__link">About</a>
+  </nav>
+  <div class="sidebar__bottom">
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode" style="position:relative">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="section case-intro">
+  <a href="index.html" class="case-back">← All work</a>
+  <div class="case-tags"><span class="case-tag">Design systems</span><span class="case-tag">Component design</span><span class="case-tag">Documentation</span></div>
+  <p class="ds-eyebrow">Design system · Multi-module web product</p>
+  <h1 class="case-title">One way to build,<br>and how not to.</h1>
+  <p class="case-summary">I owned the design system for a multi-module product: the foundations, 33 documented components with 1,279 variants and 49 design tokens underneath them, and the guidance that told designers when to use each one, and when not to.</p>
+  <div class="case-meta-row">
+    <div class="case-meta-item"><span class="case-meta-label">My role</span><span class="case-meta-value">Design system owner</span></div>
+    <div class="case-meta-item"><span class="case-meta-label">Team</span><span class="case-meta-value">6 designers</span></div>
+    <div class="case-meta-item"><span class="case-meta-label">Timeline</span><span class="case-meta-value">2 weeks</span></div>
+    <div class="case-meta-item"><span class="case-meta-label">Tool</span><span class="case-meta-value">Figma</span></div>
+  </div>
+</section>
+
+<section class="section case-numbers ds-numbers" aria-label="Key figures">
+  <div class="case-number-card"><span class="case-number">100%</span><span class="case-number-desc">adoption across the design team</span></div>
+  <div class="case-number-divider" aria-hidden="true"></div>
+  <div class="case-number-card"><span class="case-number">33</span><span class="case-number-desc">components documented</span></div>
+  <div class="case-number-divider" aria-hidden="true"></div>
+  <div class="case-number-card"><span class="case-number">1,279</span><span class="case-number-desc">component variants, across every state</span></div>
+  <div class="case-number-divider" aria-hidden="true"></div>
+  <div class="case-number-card"><span class="case-number">49</span><span class="case-number-desc">design tokens in 6 families</span></div>
+</section>
+
+<section class="section ds-section" id="scope" data-animate>
+  <p class="case-section-label">01 / The brief</p>
+  <h2 class="case-h2">A product that grows by module needs a shared language.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">The product was made of several modules, and each one needed the same buttons, inputs, cards and feedback. Without a shared system, every designer would answer the same questions again, and the answers would drift apart.</p>
+    <p class="case-body">I was responsible for the whole system: the foundations, the components, the rules for using them, and how the library was organised and managed in Figma so that the team would actually reach for it.</p>
+  </div>
+</section>
+
+<section class="section ds-section" id="structure" data-animate>
+  <p class="case-section-label">02 / Structure</p>
+  <h2 class="case-h2">Organised by what designers are trying to do.</h2>
+  <p class="case-body">Every component has its own documentation page. Rather than sorting those pages by shape, I grouped them into four sections by the job each component does in an interface. A designer building a form looks in one place; a designer showing the result of an action looks in another. A separate Tokens page holds the foundations underneath all of them.</p>
+  <ul class="ds-groups">
+    <li><span class="ds-groups__n">14</span><span class="ds-groups__name">Data entry &amp; forms</span><span class="ds-groups__list">Button, Semantic Button, Button Icon, Button Group, Checkbox, Filter, Input Text, Input Password, Input Search, Input Select, Input Multi Select, Text Area, Radio, Toggle</span></li>
+    <li><span class="ds-groups__n">8</span><span class="ds-groups__name">Information display</span><span class="ds-groups__list">Avatar, Badge, Card, List, Pricing, Pill, Tags, Tooltip</span></li>
+    <li><span class="ds-groups__n">7</span><span class="ds-groups__name">Navigation &amp; structure</span><span class="ds-groups__list">Accordion, Breadcrumbs, Header, Side Navigation, Sidebar, Pagination, Tabs</span></li>
+    <li><span class="ds-groups__n">4</span><span class="ds-groups__name">User feedback</span><span class="ds-groups__list">Modal, Spinner, Toast, Banner Alert</span></li>
+  </ul>
+</section>
+
+<section class="section ds-section" id="foundations" data-animate>
+  <p class="case-section-label">03 / Foundations</p>
+  <h2 class="case-h2">Tokens that read the same in design and in code.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">Every foundation is a named token, written the way a developer would write it: <strong>$spacing-xl</strong>, <strong>$border-radius-md</strong>, <strong>$shadow-level-2</strong>. A designer picking a value in Figma and an engineer reading the stylesheet are looking at the same word.</p>
+    <p class="case-body">Each foundation page also carries a short list of best practices for designers. The scale tells you what exists; the guidance tells you how to choose between the steps. Pick a family below to explore it.</p>
+  </div>
+
+  <div class="ds-tokens-explorer" data-ds-tokens>
+    <div class="ds-seg" role="tablist" aria-label="Token families" data-tk-tabs><span class="ds-seg__thumb" aria-hidden="true"></span></div>
+    <div class="ds-tokens-explorer__panel" id="tk-panel" role="tabpanel" aria-live="polite" data-tk-panel></div>
+    <noscript><p class="case-body">Enable JavaScript to explore the token scales: border radius, border width, opacity, shadow, spacing and typography.</p></noscript>
+  </div>
+</section>
+
+<section class="section ds-section" id="core" data-animate>
+  <p class="case-section-label">04 / The core component</p>
+  <h2 class="case-h2">Card: the component every module depends on.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">Of all the components, Card was the one that would become core to the product. The documentation describes it as the soul of the product: it appears, in varied forms, in every module, to group related information in an organised and visually distinct way.</p>
+    <p class="case-body">That reach is what made it different. A Card can change in size, style and complexity, but it has to keep a basic structure, or each module ends up with its own version. So the guidance focuses on holding that structure steady while the content changes around it.</p>
+  </div>
+  <div class="dcx" data-dcx>
+    <div class="dcx__stage" data-dcx-stage>
+      <div class="dcx__top">
+        <div class="ds-seg ds-seg--small dcx__seg" role="group" aria-label="Card content" data-dcx-types><span class="ds-seg__thumb" aria-hidden="true"></span></div>
+      </div>
+      <div class="dcx__card-wrap">
+        <article class="dcx__card" data-dcx-card aria-live="polite">
+          <div class="dcx__z dcx__head" data-n="1"></div>
+          <div class="dcx__z dcx__body" data-n="2"></div>
+          <div class="dcx__z dcx__foot" data-n="3"></div>
+        </article>
+      </div>
+      <p class="dcx__hint" aria-hidden="true">Move over the card</p>
+    </div>
+    <div class="dcx__side">
+      <div class="dcx__sidehead">
+        <h3 class="dcx__h">Anatomy</h3>
+        <button type="button" class="dcx__toggle" aria-pressed="false" data-dcx-toggle><span class="dcx__dot" aria-hidden="true"></span><span data-dcx-toggle-label>Show structure</span></button>
+      </div>
+      <ol class="dcx__parts">
+        <li data-n="1" tabindex="0"><span class="dcx__num">1</span><div><strong>Header</strong><p>Context at a glance. A small label and one status, so a page of cards can be scanned without opening any of them.</p></div></li>
+        <li data-n="2" tabindex="0"><span class="dcx__num">2</span><div><strong>Content</strong><p>The only part that changes. Text, an image, a number or a person, as long as it fits the zone.</p></div></li>
+        <li data-n="3" tabindex="0"><span class="dcx__num">3</span><div><strong>Action</strong><p>One primary action, always in the same place, so people learn where to click once and keep it.</p></div></li>
+        <li data-n="4" tabindex="0"><span class="dcx__num">4</span><div><strong>Surface</strong><p>Radius, border and shadow come from tokens. They are never drawn by hand, so every module's card looks related.</p></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="case-strategy-grid">
+    <div class="case-strategy-card">
+      <h3 class="case-strategy__title">Use a Card to</h3>
+      <ul class="case-strategy__list">
+        <li><strong>Organise visually.</strong> Group related content in a grid or list layout.</li>
+        <li><strong>Focus on items.</strong> Give individual products, images or tasks their own space.</li>
+      </ul>
+    </div>
+    <div class="case-strategy-card">
+      <h3 class="case-strategy__title">Don't use a Card for</h3>
+      <ul class="case-strategy__list">
+        <li><strong>Very long content or full navigation.</strong> Use a new page.</li>
+        <li><strong>Non-critical messages.</strong> When the action or message isn't critical, show it inline in the interface.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section ds-section" id="usage" data-animate>
+  <p class="case-section-label">05 / How to use, and how not to</p>
+  <h2 class="case-h2">Every component answers two questions: when to use it, and when not to.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">A library of components is only as consistent as the way people use them. So every component page follows the same template, in the same order: an overview, when to use it, when not to, a numbered anatomy, paired Do and Don't examples, and what can be customised, plus an accessibility note.</p>
+    <p class="case-body">Below are six of the 33 component pages, rebuilt in English from the original Figma documentation. Switch between them with the list (or the arrow keys), try the live examples, and hover an anatomy note to find that part.</p>
+  </div>
+
+  <div class="ds-browser" data-ds-browser>
+    <div class="ds-nav" role="tablist" aria-label="Components" aria-orientation="vertical" data-ds-nav>
+      <span class="ds-nav__indicator" aria-hidden="true"></span>
+    </div>
+    <div class="ds-panel" id="ds-panel" role="tabpanel" aria-live="polite" data-ds-panel></div>
+    <noscript><p class="case-body">Enable JavaScript to browse the component documentation.</p></noscript>
+  </div>
+</section>
+
+<section class="section ds-section" id="management" data-animate>
+  <p class="case-section-label">06 / Management and usability in Figma</p>
+  <h2 class="case-h2">A library people can find their way around.</h2>
+  <div class="case-decision-list">
+    <div class="case-decision-item">
+      <p class="case-decision-item__q">Findable by task</p>
+      <div class="case-decision-item__a"><h3>A page for every component, filed by task</h3><p>All 33 components have their own page, sorted into four sections: navigation and structure, data entry and forms, user feedback, and information display. The file follows the way a designer thinks about a screen.</p></div>
+    </div>
+    <div class="case-decision-item">
+      <p class="case-decision-item__q">Predictable</p>
+      <div class="case-decision-item__a"><h3>The same page, every time</h3><p>Because every component page uses one template, a designer who has read one page knows where to look on all 33. Foundations use the same structure, with the same tabs.</p></div>
+    </div>
+    <div class="case-decision-item">
+      <p class="case-decision-item__q">Built from its own parts</p>
+      <div class="case-decision-item__a"><h3>The documentation uses the system</h3><p>Token swatches in the Tokens page are instances of a Spacing Token component, not drawings of one. The file demonstrates the habit it asks designers to follow.</p></div>
+    </div>
+    <div class="case-decision-item">
+      <p class="case-decision-item__q">Aligned with code</p>
+      <div class="case-decision-item__a"><h3>One vocabulary for design and engineering</h3><p>Tokens carry code-style names such as $spacing-xl, and every page has Code and Playground tabs beside the Design tab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section ds-section" id="accessibility" data-animate>
+  <p class="case-section-label">07 / Accessibility</p>
+  <h2 class="case-h2">Accessible by default, not fixed by audit.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">A design system is the cheapest place to get accessibility right, because one decision is repeated in every screen. A focus ring, a contrast ratio or an announced state defined once in a component reaches every module that uses it. Defined late, it has to be patched screen by screen.</p>
+    <p class="case-body">So I treat WCAG 2.2 as part of each component's specification, next to spacing and colour. Each of the six component pages above now has an Accessibility note. Below is the part that is easiest to miss: states. Start with the Accordion from the core components file, then try a button, a field, a checkbox and a switch, and watch what changes for someone using a keyboard or VoiceOver.</p>
+  </div>
+
+  <div class="ds-a11y" data-ds-a11y data-force="default" data-comp="accordion">
+    <div class="ds-a11y__bar">
+      <div class="ds-seg" role="group" aria-label="Component" data-a11y-comps>
+        <span class="ds-seg__thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="ds-a11y__bar">
+      <div class="ds-seg ds-seg--small" role="group" aria-label="State" data-a11y-states>
+        <span class="ds-seg__thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="ds-a11y__stages">
+      <div class="ds-a11y__stage ds-a11y__stage--light"><p class="ds-a11y__tag">Default background</p><div data-a11y-mount="l"></div></div>
+      <div class="ds-a11y__stage ds-a11y__stage--dark"><p class="ds-a11y__tag">On color</p><div data-a11y-mount="d"></div></div>
+    </div>
+
+    <div class="ds-a11y__read">
+      <div class="ds-a11y__say">
+        <p class="ds-a11y__k">VoiceOver says, roughly</p>
+        <p class="ds-a11y__quote" data-a11y-say aria-live="polite"></p>
+        <p class="ds-a11y__hint" data-a11y-hint></p>
+      </div>
+      <div class="ds-a11y__note">
+        <p class="ds-a11y__k" data-a11y-filek>What the file specifies</p>
+        <p data-a11y-file></p>
+      </div>
+      <div class="ds-a11y__note">
+        <p class="ds-a11y__k">What to check against WCAG</p>
+        <p data-a11y-check></p>
+      </div>
+    </div>
+    <p class="ds-a11y__foot">Try it: pick a component, then a state, or use the controls themselves with the mouse or keyboard. Everything is a real, native control. The Accordion follows the core components file; the others show the states I would specify, and the ring colours are illustrative.</p>
+  </div>
+
+  <h3 class="ds-h3">Where each concern lands in the design</h3>
+  <div class="ds-concerns">
+    <article class="ds-concern"><p class="ds-concern__sc">1.4.3 · 1.4.11 · 1.4.1</p><h4>Colour and contrast</h4><p>Text 4.5:1, icons and control borders 3:1, and no meaning carried by colour alone. Checked per token pair, in light, dark and on-colour surfaces.</p></article>
+    <article class="ds-concern"><p class="ds-concern__sc">2.1.1 · 2.4.7 · 2.4.11</p><h4>Keyboard and focus</h4><p>Every control reachable and operable by keyboard, a visible focus state in the spec, and focus that is never hidden behind a sticky header or a toast.</p></article>
+    <article class="ds-concern"><p class="ds-concern__sc">4.1.2 · 1.3.1</p><h4>Name, role and state</h4><p>What a screen reader hears: a meaningful name, the right role, and states such as expanded, current or disabled exposed as attributes rather than implied by icons.</p></article>
+    <article class="ds-concern"><p class="ds-concern__sc">2.5.8 · 1.4.10 · 1.4.12</p><h4>Size, reflow and spacing</h4><p>Targets of at least 24 × 24 px, content that reflows at 320 px without two-way scrolling, and layouts that survive larger text and custom text spacing.</p></article>
+    <article class="ds-concern"><p class="ds-concern__sc">4.1.3 · 2.2.1</p><h4>Status and timing</h4><p>Toasts, banners and loading states announced without stealing focus, with enough time to read them, and pausable.</p></article>
+    <article class="ds-concern"><p class="ds-concern__sc">2.3.1 · prefers-reduced-motion</p><h4>Motion</h4><p>No flashing, and every animation in the system has a calmer version for people who ask the operating system for less motion.</p></article>
+  </div>
+
+  <div class="ds-callout">
+    <h3>What I would add to every component page</h3>
+    <p class="case-body">The template already answers “when to use it, and when not to.” I would extend it with three things: a <strong>Focus-visible and Disabled</strong> row in the states table, an <strong>Accessibility</strong> note like the ones above, and a short <strong>keyboard map</strong> (which keys do what). None of this adds a new component. It makes the existing documentation answer one more question: who can use this, and how?</p>
+  </div>
+</section>
+
+<section class="section ds-section" id="results" data-animate>
+  <p class="case-section-label">08 / Outcome</p>
+  <h2 class="case-h2">The whole team adopted it.</h2>
+  <div class="case-body-cols">
+    <p class="case-body">Adoption reached <strong>100%</strong> on the design team. The result was <strong>fewer detached components and fewer inconsistencies</strong> across screens and modules.</p>
+    <p class="case-body">I did not measure time saved, but the feedback from the team pointed to it.</p>
+  </div>
+</section>
+
+<section class="section ds-section" id="contribution" data-animate>
+  <p class="case-section-label">The contribution</p>
+  <h2 class="case-h2">From a set of components to a way of working.</h2>
+  <p class="case-body">I owned the system end to end: the foundations, the components, the core Card, the rules for using and not using each one, and the structure that made the library easy to manage and use in Figma.</p>
+</section>
+
+<nav class="section case-nav-row" aria-label="Project navigation">
+  <a href="role.html" class="case-nav-card case-nav-card--left"><span class="case-nav-dir">← Previous project</span><span class="case-nav-name">ROLE</span></a>
+  <a href="index.html#work" class="case-nav-card case-nav-card--center"><span class="case-nav-dir">All work</span></a>
+  <a href="nutrihub.html" class="case-nav-card case-nav-card--right"><span class="case-nav-dir">Next project →</span><span class="case-nav-name">Nutrihub</span></a>
+</nav>
+</main>
+<script src="js/main.js?v=responsive-theme-1" defer></script>
+<script src="js/design-system.js?v=7" defer></script>
+</body>
+</html>

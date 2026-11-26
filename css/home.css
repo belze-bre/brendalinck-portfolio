@@ -658,6 +658,8 @@ ul { list-style: none; }
 .more-teaser__copy > p:not(.archive-teaser__eyebrow) { color:var(--home-muted); font-size:14px; line-height:1.7; margin:0; }
 .more-teaser__link { grid-area:link; align-self:start; justify-self:start; padding:10px 18px; border:1px solid var(--color-border); border-radius:999px; font-size:13px; }
 .more-teaser__thumbs { grid-area:thumbs; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+.more-teaser h2 a, .more-teaser__thumbs a { color:inherit; text-decoration:none; }
+.more-teaser__thumbs a { display:grid; gap:8px; }
 .more-teaser__thumbs li { display:grid; gap:8px; font-size:12px; color:var(--home-muted); }
 .more-teaser__thumbs img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:left top; border-radius:8px; background:#1b1b1d; transition:transform .25s ease; }
 .more-teaser__thumb--phone img { object-position:center top; }
@@ -676,8 +678,6 @@ ul { list-style: none; }
 .more-page__intro { max-width:640px; margin-bottom:64px; }
 .more-page__intro h1 { margin:0 0 16px; font-size:clamp(40px,6vw,72px); line-height:1; font-weight:500; letter-spacing:-.04em; }
 .more-page__intro p { margin:0; color:var(--home-muted); font-size:16px; line-height:1.7; }
-.more-page__reel { display:inline-block; margin-top:40px; padding:12px 20px; border:1px solid var(--color-border); border-radius:999px; font-size:14px; }
-.more-page__reel:hover { background:var(--color-text); color:var(--color-bg); }
 .more-page__footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding-block:48px; border-top:1px solid var(--color-border); font-size:13px; }
 
 /* Feedback pass: no section labels or numbers, static role, single-column hero */
@@ -701,3 +701,14 @@ ul { list-style: none; }
   .work-secondary .work-card--horizontal .work-card__media { aspect-ratio:2 / 1; }
   .work-secondary .work-card--horizontal .work-card__caption { padding:0; }
 }
+
+/* Agent UI card: follow the site theme */
+.work-card__media--agentui { background:#f4f4f6; }
+.work-card__media--agentui .agentui-img--dark { display:none; }
+html[data-theme="dark"] .work-card__media--agentui { background:#16161a; }
+html[data-theme="dark"] .work-card__media--agentui .agentui-img--light { display:none; }
+html[data-theme="dark"] .work-card__media--agentui .agentui-img--dark { display:block; }
+.work-card__media--agentui > img { object-position:top left; }
+
+.work-card__media--designsystem { background:#cfeef3; }
+.work-card__media--designsystem > img { object-fit:cover; object-position:center; }
