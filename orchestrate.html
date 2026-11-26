@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/theme.js?v=2"></script>
+  <title>Beyond the Chat</title>
+  <meta name="description" content="A two-week company AI workshop concept: one orchestrator, many agents, and answers drawn from a closed catalogue of components that can be pinned into a live dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=responsive-theme-1">
+  <link rel="stylesheet" href="css/layout.css?v=responsive-theme-2">
+  <link rel="stylesheet" href="css/case-new.css?v=case-layout-2">
+  <link rel="stylesheet" href="css/agent-ui.css?v=12">
+  <link rel="stylesheet" href="css/orchestrate.css?v=20">
+<link rel="icon" href="images/favicon.svg?v=b" type="image/svg+xml"><link rel="icon" href="images/favicon-32.png?v=b" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=b"><link rel="stylesheet" href="css/page-transition.css?v=3"><script src="js/page-transition.js?v=3"></script></head>
+<body class="orc-page">
+
+<header class="sidebar">
+  <a href="index.html" class="sidebar__logo">blinck</a>
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    <a href="index.html#work"       class="sidebar__link">Work</a>
+    <a href="index.html#about"      class="sidebar__link">About</a>
+  </nav>
+  <div class="sidebar__bottom">
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark mode" style="position:relative">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+
+<section class="section case-intro" aria-labelledby="case-title">
+  <a href="index.html" class="case-back">← All work</a>
+  <h1 class="case-title" id="case-title">Beyond the Chat</h1>
+</section>
+
+<div class="orc-hero" data-reveal>
+  <div class="orc-hero__bg">
+    <figure class="orc-hero__main">
+      <img class="orc-img" src="images/orchestrate/hero-dark.jpg" alt="The prototype: a dashboard of pinned cards on the left, a short conversation with the assistant on the right, and two decisions waiting for the user" width="3200" height="2000" fetchpriority="high">
+    </figure>
+  </div>
+</div>
+
+<section class="section orc-intro" data-reveal>
+  <div class="case-meta-row orc-meta">
+    <div class="case-meta-item"><span class="case-meta-label">Context</span><span class="case-meta-value">Company AI workshop, two weeks</span></div>
+    <div class="case-meta-item"><span class="case-meta-label">My role</span><span class="case-meta-value">Product designer · concept, skills and usability proposal</span></div>
+    <div class="case-meta-item"><span class="case-meta-label">Team</span><span class="case-meta-value">Five developers on agents and APIs</span></div>
+  </div>
+  <p class="orc-nda">Under NDA, every component, interface, name and number on this page was changed or invented. The prototype you can try here is a front-end replica with a scripted assistant and invented data. In the workshop it ran on real data. The ideas, the rules and the decisions are real.</p>
+</section>
+
+<section class="orc-band orc-band--roomy" aria-labelledby="orc-problem">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-problem">The problem</h2>
+    <div class="orc-prob">
+      <p class="orc-p"><strong>Brief:</strong> design the experience of an assistant, an orchestrator, that coordinates several agents, <strong>finds the right one to answer your question</strong>, and connects what they know across domains.</p>
+      <p class="orc-p">I framed the workshop itself as the test case: many data sources, and a real problem. The design question: when an answer is a lot of data, what should the assistant show, and what keeps the person in control?</p>
+      <p class="orc-q">What happens if you ask: “Can you give me a breakdown of the attendees for our workshop?”</p>
+    </div>
+    <div class="orc-vsrow">
+      <div class="orc-vs__box orc-vs__box--text">
+        <p class="orc-tag">As text data</p>
+        <div class="orc-bubble"><p>The Northstar Workshop runs April 6 to 24 in Palo Alto, CA, and 50 people are coming from 4 regions and 10 countries. Nobody has booked travel yet, because the plan is still open.</p><p>North America has 18 people (36%): Avery Brooks, Engineer, San Francisco, United States, 1h flight, same time as Palo Alto; Jordan Lee, Engineer, San Francisco, United States, 1h flight, same time as Palo Alto; Casey Morgan, Engineer, San Francisco, United States, 1h flight, same time as Palo Alto; Riley Chen, Product Manager, San Francisco, United States, 1h flight, same time as Palo Alto; Taylor Nguyen, Designer, San Francisco, United States, 1h flight, same time as Palo Alto; Morgan Diaz, Data Scientist, Austin, United States, 4h flight, 2h ahead of Palo Alto; Quinn Foster, Researcher, Austin, United States, 4h flight, 2h ahead of Palo Alto; Parker Hayes, Manager, Austin, United States, 4h flight, 2h ahead of Palo Alto; Reese Coleman, Engineer, Austin, United States, 4h flight, 2h ahead of Palo Alto; Cameron Price, Engineer, New York, United States, 6h flight, 3h ahead of Palo Alto; Dana Whitfield, Product Manager, New York, United States, 6h flight, 3h ahead of Palo Alto; Elliot Grant, Designer, New York, United States, 6h flight, 3h ahead of Palo Alto; Harper Stone, Data Scientist, New York, United States, 6h flight, 3h ahead of Palo Alto; Jamie Ortiz, Sales Engineer, New York, United States, 6h flight, 3h ahead of Palo Alto; Kendall Shaw, Manager, New York, United States, 6h flight, 3h ahead of Palo Alto; Logan Pierce, Engineer, Toronto, Canada, 5h 30m flight, 3h ahead of Palo Alto; Maya Fischer, Engineer, Toronto, Canada, 5h 30m flight, 3h ahead of Palo Alto; Noel Barrett, Product Manager, Toronto, Canada, 5h 30m flight, 3h ahead of Palo Alto.</p><p>EMEA has 15 people (30%): Sofia Rossi, Designer, London, United Kingdom, 11h flight, 8h ahead of Palo Alto; Lukas Meyer, Data Scientist, London, United Kingdom, 11h flight, 8h ahead of Palo Alto; Emma Dubois, Sales Engineer, London, United Kingdom, 11h flight, 8h ahead of Palo Alto; Oliver Hughes, Manager, London, United Kingdom, 11h flight, 8h ahead of Palo Alto; Clara Jensen, Engineer, London, United Kingdom, 11h flight, 8h ahead of Palo Alto; Mateo Silva, Engineer, Berlin, Germany, 12h flight, 9h ahead of Palo Alto; Hannah Weber, Product Manager, Berlin, Germany, 12h flight, 9h ahead of Palo Alto; Finn O’Neill, Designer, Berlin, Germany, 12h flight, 9h ahead of Palo Alto; Elena Petrova, Data Scientist, Berlin, Germany, 12h flight, 9h ahead of Palo Alto; Jonas Becker, Sales Engineer, Paris, France, 11h 30m flight, 9h ahead of Palo Alto; Lea Martin, Manager, Paris, France, 11h 30m flight, 9h ahead of Palo Alto; Niko Laurent, Engineer, Paris, France, 11h 30m flight, 9h ahead of Palo Alto; Isla Murphy, Engineer, Paris, France, 11h 30m flight, 9h ahead of Palo Alto; Theo Marchand, Engineer, Dublin, Ireland, 11h flight, 8h ahead of Palo Alto; Anika Roth, Product Manager, Dublin, Ireland, 11h flight, 8h ahead of Palo Alto.</p><p>India has 12 people (24%): Arjun Rao, Data Scientist, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Priya Nair, Sales Engineer, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Rohan Mehta, Researcher, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Ananya Iyer, Engineer, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Vikram Shah, Engineer, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Kavya Reddy, Engineer, Bengaluru, India, 21h flight, 12h 30m ahead of Palo Alto; Sameer Khan, Product Manager, Pune, India, 22h flight, 12h 30m ahead of Palo Alto; Isha Kulkarni, Designer, Pune, India, 22h flight, 12h 30m ahead of Palo Alto; Dev Patel, Sales Engineer, Pune, India, 22h flight, 12h 30m ahead of Palo Alto; Meera Joshi, Researcher, Hyderabad, India, 21h flight, 12h 30m ahead of Palo Alto; Nikhil Desai, Engineer, Hyderabad, India, 21h flight, 12h 30m ahead of Palo Alto; Tara Menon, Engineer, Hyderabad, India, 21h flight, 12h 30m ahead of Palo Alto.</p><p>APJ has 5 people (10%): Hiro Tanaka, Engineer, Sydney, Australia, 15h flight, 17h ahead of Palo Alto; Mei Lin, Product Manager, Sydney, Australia, 15h flight, 17h ahead of Palo Alto; Jack Wilson, Designer, Singapore, Singapore, 17h flight, 15h ahead of Palo Alto; Aroha Ngata, Data Scientist, Singapore, Singapore, 17h flight, 15h ahead of Palo Alto; Kenji Mori, Researcher, Tokyo, Japan, 10h flight, 16h ahead of Palo Alto.</p></div>
+      </div>
+      <div class="orc-vs__box">
+        <p class="orc-tag orc-tag--on">As a component</p>
+        <iframe class="orc-frame orc-frame--rect" data-orc-frame="answer" src="prototypes/live-board/embed.html?c=answer" title="The answer as a component, from the prototype" height="345" loading="lazy"></iframe>
+      </div>
+    </div>
+    <figure class="orc-shot orc-shot--tight">
+      <img src="images/orchestrate/scenes/ask-dark.jpg" alt="The first answer in the prototype: a question in plain language, a short reply and one component, with the agents listed in the side menu" width="3200" height="2000" loading="lazy">
+      <figcaption>The first answer. A question in plain language, a short reply and one component.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-how">
+  <div class="orc-band__in orc-split" data-reveal>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-how">How we worked</h2>
+      <p class="orc-p">We started by theorizing together about what the technology could do. On day one each developer took the most they could deliver, and I presented the experience. The team doubted we could have a working prototype with real data. Pooling our efforts, we did.</p>
+      <p class="orc-p">Then came the visual cacophony, so I proposed rules of good practice instead of free generation. I wrote the component rules, and a developer colleague and I split their implementation between us. I also built the design-system skills and implemented the pin, the grid that adapts to the content and component resizing, while the other developers handled the data sources and APIs.</p>
+      <div class="orc-tabs orc-flowtabs" role="tablist" aria-label="Flowcharts">
+      <button type="button" class="orc-tab" role="tab" id="orc-tab-fw" aria-controls="orc-pan-fw" aria-selected="true" data-pan="fw">From a question to a component</button>
+      <button type="button" class="orc-tab" role="tab" id="orc-tab-ld" aria-controls="orc-pan-ld" aria-selected="false" data-pan="ld">After the answer: live data</button>
+    </div>
+    </div>
+    <div class="orc-col">
+          <figure class="orc-fc orc-fc--sm" id="orc-pan-fw" role="tabpanel" data-reveal aria-label="Flowchart: the user's input goes to the assistant, which calls agents A to D and more. Their data meets in a knowledge graph. The design system and the shape of the data are matched to the rules, and the result is the answer: one sentence, a component, its source and the next actions.">
+      <div class="fc-node fc-pill fc-out"><small>Input</small><b>User’s input</b></div>
+      <i class="fc-v" aria-hidden="true"></i>
+      <div class="fc-node fc-api fc-wide"><small>Assistant</small><b>Reads the intent</b><span>and decides which domains it needs</span></div>
+      <i class="fc-v" aria-hidden="true"></i>
+      <div class="fc-agents">
+        <div class="fc-node fc-api"><small>Agent</small><b>A</b></div>
+        <div class="fc-node fc-api"><small>Agent</small><b>B</b></div>
+        <div class="fc-node fc-api"><small>Agent</small><b>C</b></div>
+        <div class="fc-node fc-api"><small>Agent</small><b>D</b></div>
+        <div class="fc-node fc-api"><small>Agent</small><b>and more</b></div>
+      </div>
+      <i class="fc-v" aria-hidden="true"></i>
+      <div class="fc-node fc-api fc-wide"><small>Knowledge graph</small><b>Links relevant context</b></div>
+      <i class="fc-v" aria-hidden="true"></i>
+      <div class="fc-skill">
+        <span class="fc-skill__tag">The UI skill</span>
+        <div class="fc-pair">
+          <div class="fc-node fc-fill"><small>Design system</small><b>Closed catalogue and rules</b></div>
+          <div class="fc-node fc-fill"><small>Shape of the data</small><b>Measures, axes, number of items</b></div>
+        </div>
+        <i class="fc-merge" aria-hidden="true"></i>
+        <div class="fc-diamond"><b>Match the shape to the rules</b></div>
+      </div>
+      <i class="fc-v" aria-hidden="true"></i>
+      <div class="fc-node fc-pill fc-out fc-answer"><small>Answer</small><b>One sentence, a component, its source and the next actions</b></div>
+    </figure>
+    <figure class="orc-ld orc-fc--sm" id="orc-pan-ld" role="tabpanel" hidden data-reveal aria-label="Flowchart: the rendered component with agent data is pinned in one click and becomes a card on the board. The card can be mentioned in the chat, and it refreshes through API calls. New data raises an alert with a range and its premise. The component is then context, so the agent can answer follow-up questions and propose actions.">
+      <div class="ld-n ld-out" style="grid-area:comp"><small>Assistant output</small><b>Rendered component</b><span>with agent data</span></div>
+      <i class="ld-a" style="grid-area:a1" aria-hidden="true">→</i>
+      <div class="ld-n ld-user" style="grid-area:pin"><small>User action</small><b>Pin</b><span>one click, a default frequency</span></div>
+      <i class="ld-a" style="grid-area:a2" aria-hidden="true">→</i>
+      <div class="ld-n ld-out" style="grid-area:card"><small>Assistant output</small><b>Card on the board</b><span>source, data time, its own frequency</span></div>
+      <i class="ld-a" style="grid-area:a3" aria-hidden="true">→</i>
+      <div class="ld-n ld-user" style="grid-area:ment"><small>User action</small><b>@ Mention</b><span>a chip with the card’s type and the time of its data</span></div>
+      <i class="ld-a" style="grid-area:a4" aria-hidden="true">→</i>
+      <div class="ld-n ld-out ld-ctx" style="grid-area:ctx"><small>Assistant output</small><b>The component is now context</b><span>The agent can answer follow-up questions and propose actions.</span></div>
+      <i class="ld-a ld-a--d" style="grid-area:a5" aria-hidden="true">↓</i>
+      <div class="ld-n ld-api" style="grid-area:ref"><small>API calls</small><b>Refresh</b><span>hourly, daily, weekly or monthly</span></div>
+      <i class="ld-a" style="grid-area:a6" aria-hidden="true">→</i>
+      <div class="ld-n ld-out" style="grid-area:alert"><small>On new data · assistant output</small><b>Alert</b><span>a range and its premise</span></div>
+      <i class="ld-a" style="grid-area:a7" aria-hidden="true">→</i>
+      <ul class="ld-key" style="grid-area:leg" aria-label="Legend"><li class="ld-out">Assistant output</li><li class="ld-user">User action</li><li class="ld-api">API calls</li></ul>
+    </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-bet">
+  <div class="orc-band__in orc-split" data-reveal>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-bet">No free UI: Yes closed catalogue</h2>
+      <p class="orc-p">I started in Figma, then iterated in code against public design-system libraries. With free generation the assistant built almost anything: timers, clocks, widgets that added nothing for the business. Fun to play with, but the work became about the components, not the value.</p>
+      <p class="orc-p">So I restricted it to a closed catalogue that follows the same rules as the company’s design system. That kept the brand and the usability intact.</p>
+      <p class="orc-p">In two weeks the catalogue was limited to the scenarios most likely to come up in the demos, based on what I knew about the personas and the design system. Growing it is where the UX craft really lives: deciding what must be anticipated, what doesn’t, and what deserves plain text.</p>
+    </div>
+    <figure class="orc-col orc-chaos" role="img" aria-label="Two boards. Free generation: a clock, a timer, a rainbow card and stickers in mismatched styles. Closed catalogue: four cards from one design system, aligned and consistent.">
+      <div class="orc-chaos__pane orc-chaos__pane--a" aria-hidden="true">
+        <span class="cz cz-clock"><i></i><i></i></span>
+        <span class="cz cz-timer">00:42:17</span>
+        <span class="cz cz-rain">Mood today: great!</span>
+        <span class="cz cz-badge">NEW!</span>
+        <span class="cz cz-bars"><i></i><i></i><i></i><i></i></span>
+        <span class="cz cz-toggle"><i></i></span>
+        <span class="cz cz-quote">“Have a nice day”</span>
+      </div>
+      <div class="orc-chaos__pane orc-chaos__pane--b" aria-hidden="true">
+        <span class="cc"><small>Workshop budget</small><b>$289,950</b></span>
+        <span class="cc"><small>Attendees</small><b>50</b></span>
+        <span class="cc"><small>Hotel options</small><b>3</b></span>
+        <span class="cc"><small>Booking status</small><b>0 of 50</b></span>
+      </div>
+      <figcaption class="orc-chaos__cap"><span>Free generation</span><span>Closed catalogue</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-cat">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-cat">From a pinned answer to a <span class="orc-acc">living dashboard</span></h2>
+    <div class="orc-pinrow">
+      <figure class="orc-shot orc-shot--side">
+        <img src="images/orchestrate/scenes/board-dark.jpg" alt="A board of pinned cards in focus mode: budget, flights, weather, a route map, a checklist and more, each with its source and when it updates" width="3200" height="2000" loading="lazy">
+      </figure>
+      <div class="orc-pintext">
+        <p class="orc-p orc-pinp">An answer in a chat is a snapshot: true when it arrives, stale afterwards. Pinning was the key differentiator, and it works in two steps. First you pin the components whose information should persist, the answers you would otherwise lose in the chat. Then those pins grow into a full live dashboard, tailored to your needs: every card keeps itself up to date, shows where its data comes from and when it updates next, and warns you when something moves. The conversation stops being disposable, and the assistant becomes a board you keep.</p>
+        <p class="orc-p orc-pinp">Pinning was the most used feature in the demos, and people loved it. Why not a normal BI tool? This is an agentic platform: a dashboard can be built from text alone, and it exists to work on one subject, dynamically. It can be forgotten like any chat, but it still exists and keeps the information if the user wants.</p>
+      </div>
+    </div>
+    <iframe class="orc-frame orc-frame--bare" data-orc-frame="gallery" src="prototypes/live-board/embed.html?c=showcase" title="Components from the catalogue, in a carousel" height="640" loading="lazy" allowtransparency="true"></iframe>
+    <p class="orc-cap orc-cap--note">These are examples of generated components. Most of what we saw generated was charts and lists like these, and there is still a lot to do on limiting what the interface can generate and guaranteeing the rules.</p>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-try">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-try">Prototype</h2>
+    <p class="orc-p orc-p--wide">The whole prototype, running. Answers arrive as components, and the ones worth keeping move to a dashboard.</p>
+    <div class="orc-product" data-reveal>
+      <div class="orc-product__bar"><span class="orc-product__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Workshop Live Board</span><a href="prototypes/live-board/index.html?fresh" target="_blank" rel="noopener">Open full screen ↗</a></div>
+      <iframe class="orc-product__frame" data-orc-frame="full" src="prototypes/live-board/index.html?fresh" title="The Workshop Live Board prototype" loading="lazy"></iframe>
+      <p class="orc-product__small">The prototype is built for a desktop screen. Open it full screen on a larger device.</p>
+    </div>
+    
+    <div class="orc-ask" data-reveal>
+      <p class="orc-kicker">Start with this prompt</p>
+      <blockquote class="orc-prompt" id="orc-prompt">Can you give me a breakdown of the attendees for our workshop? It’s the whole team, and the workshop will be in Palo Alto.</blockquote>
+      <button type="button" class="orc-copy" data-copy="#orc-prompt">Copy prompt</button>
+      <ol class="orc-steps">
+        <li><b>Answer the date.</b><span>The prompt already says who and where, so the assistant asks only when. Reply “April 6 to 24”.</span></li>
+        <li><b>Pin the answer.</b><span>The screen splits into the conversation and your dashboard.</span></li>
+        <li><b>Change the frequency.</b><span>Open the Daily badge at the bottom of the card.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-fq">
+  <div class="orc-band__in orc-split" data-reveal>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-fq">Update frequency</h2>
+      <p class="orc-p">A pinned answer has to stay true without the person babysitting it. Each card refreshes on its own rhythm, but never faster than its source: ask for hourly on a source that updates daily and the editor says so, and offers the real cadence.</p>
+    </div>
+    <figure class="orc-col orc-shot orc-shot--side">
+      <img src="images/orchestrate/scenes/freq-dark.jpg" alt="The update frequency editor with Hourly selected: a warning says the source updates once a day, and offers a button to use Daily" width="2800" height="1280" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="orc-band orc-dark orc-band--rules orc-band--tight" aria-labelledby="orc-rules-h">
+  <div class="orc-band__in" data-reveal>
+    <header class="orc-head">
+      <h2 class="orc-h2" id="orc-rules-h">Component rules</h2>
+    </header>
+    <div class="orc-rules-grid">
+    <p class="orc-rules__lede">The screens are assembled at the moment of the answer, so no designer sees them first. These rules keep the design in the room: so people believe what they see, the agent doesn’t make things up, and every answer can be traced. Five of them show the kinds.</p>
+    <div class="orc-rules" role="list">
+    <article role="listitem"><h3>Say where it came from</h3><p>Every component shows its source and when the data is from. Live cards also say when they update next.</p><div class="orc-ex">Source: Travel system · data from 14:08 PT<br>Updated 2 h ago · next at 08:00 tomorrow</div></article>
+    <article role="listitem"><h3>Impact is a range with its premise</h3><p>Show “$2.2k–6.5k, based on …”, never a single number alone.</p><div class="orc-ex">$2.2k–6.5k<br>Based on: the new rate holds for all 50 rooms and 21 nights</div></article>
+    <article role="listitem"><h3>Say when you can’t tell</h3><p>An inconclusive answer lists what was tried and what would settle it. It never guesses.</p></article>
+    <article role="listitem"><h3>Cover every state</h3><p>Loading, ready, empty and error, plus stale and failed for live data. Never a blank box.</p><small>Agents are slow and sources fail. The interface has to stay honest while that happens.</small></article>
+    <article role="listitem"><h3>Action and accountability</h3><p>Each component belongs to one agent. Changes wait for Approve and can be undone.</p></article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-st">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-st">Important Patterns</h2>
+    <p class="orc-p orc-p--wide">Agents are slow and sources fail, so every moment has a state: loading, error, empty, text only, a full trace, inconclusive, stale and failed. Status is always an icon and a word, and a box is never blank. The developers also added a rule for the agents: if an agent can’t return real data, it says so and never invents any. That often meant empty answers, so we designed components for that case.</p>
+    <iframe class="orc-stage orc-stage--build" data-orc-frame="build" src="prototypes/live-board/embed.html?c=build" title="The states of an answer and of a card, from the prototype" height="620" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-agents">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-agents">Agents suggest, people decide</h2>
+    <div class="orc-two orc-two--light">
+      <p class="orc-p">No agent acts alone. At most it suggests, and a person approves. That is progressive disclosure: each agent has its own level, and the person decides how much it may do. It was a way to control outcomes while testing a technology we didn’t fully understand yet.</p>
+      <p class="orc-p">Real data also meant permissions: a structured profile of who the user is and what they may see, edit or ask the assistant to do. It limited the data we could get, and that isn’t bad. A person shouldn’t be able to fire someone just because they can see some data and want to invite them to the workshop.</p>
+    </div>
+    <figure class="orc-shot orc-shot--tight">
+      <img src="images/orchestrate/scenes/agents-dark.jpg" alt="The agents page: each agent, what it is allowed to do and its latest decision" width="3200" height="2000" loading="lazy">
+      <figcaption>Each agent has its own level of autonomy.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-next-h">
+  <div class="orc-band__in" data-reveal id="orc-next">
+    <h2 class="orc-h2" id="orc-next-h">While you were away</h2>
+    <p class="orc-p orc-p--wide">The data updated. The agent compared it with your plan, judged that something was worth your attention and proposed an action. It decides what you should hear about, and a person decides what happens: approve it, ask for another option, or ignore it.</p>
+    <div class="orc-pcar" role="group" aria-roledescription="carousel" aria-label="The decision, before and after approval">
+      <div class="orc-pcar__bar"><span class="orc-pcar__n" aria-live="polite">The decision · 1 of 2</span><span class="orc-pcar__btns"><button type="button" class="orc-pcar__btn" data-dir="-1" aria-label="Previous print">‹</button><button type="button" class="orc-pcar__btn" data-dir="1" aria-label="Next print">›</button></span></div>
+      <div class="orc-pcar__track" tabindex="0" aria-label="Prints of the next-day decision">
+        <figure class="orc-pcar__item" role="group" aria-roledescription="slide" aria-label="1 of 2"><img src="images/orchestrate/scenes/nextday-dark.jpg" alt="Thursday morning: one decision is waiting, with a range, its premise and three ways to respond" width="3200" height="2000" loading="lazy"><figcaption>One decision is waiting.</figcaption></figure>
+        <figure class="orc-pcar__item" role="group" aria-roledescription="slide" aria-label="2 of 2"><img src="images/orchestrate/scenes/approved-dark.jpg" alt="After approval: the step is applied and verified, it can be undone, and it is logged in the approvals history" width="3200" height="2000" loading="lazy"><figcaption>After approval.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-drop">
+  <div class="orc-band__in orc-two" data-reveal>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-drop">What I dropped</h2>
+      <h3 class="orc-h4">Always loading a component</h3>
+      <p class="orc-p">At some point components became visual noise. Simple answers that need only text stay text. If a user really wants more, we can’t stop them.</p>
+      <h3 class="orc-h4">A mobile version</h3>
+      <p class="orc-p">I resisted it, but it gained traction with every stakeholder. I did build one, and it didn’t turn out the way I wanted. When the workshop ended I still hadn’t tried what I had in mind: references from Apple, like iPhone home-screen-style contexts, and widgets.</p>
+    </div>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-learn">What I learned on site</h2>
+      <p class="orc-p">Seeing people use it changed a lot. Other developers joined the play and pushed the limits with WebGL, which renders very complex graphics in a blink. It showed what was possible, and it taught us to tailor what is and isn’t available to each user. After I limited the components to what made sense, many colleagues missed the map. A feature is very hard to remove once someone has it.</p>
+      <p class="orc-p">With more time I would improve many usability details. We stress-tested many components to show the power of the technology, but I don’t always agree with the structured data. Sometimes it has too much information, sometimes too little, sometimes it should allow an extra action and doesn’t. That takes a fine, critical eye.</p>
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight orc-close" aria-labelledby="orc-end">
+  <div class="orc-band__in orc-split" data-reveal>
+    <div class="orc-col">
+      <h2 class="orc-h2" id="orc-end">Where this stands</h2>
+      <p class="orc-p">It was a two-week exercise inside a company AI workshop. The reaction was fear and excitement. The project grew far beyond what we first imagined, and leadership received it with enthusiasm. More than ten developers from outside the team joined to build their own components, agents and data sources, and the workshop had more than ten demos, nearly all of them for senior leadership. Some key players asked for access to test it themselves, and ran demos on their own. The experience was widely praised. I can’t share what was decided.</p>
+      <p class="orc-p">It was tested by colleagues, enthusiasts and stakeholders inside the company, but not in a formal usability study.</p>
+    </div>
+    <div class="orc-col">
+      <h3 class="orc-h4">What I would do next</h3>
+      <ul class="au-asks">
+        <li>Do people trust the component the AI chose, or ask for text?</li>
+        <li>Is the board opened day to day, or pinned once and forgotten?</li>
+        <li>How many alerts before someone mutes an agent?</li>
+        <li>When should an answer stay text?</li>
+        <li>How far can we limit what the model generates, and guarantee the rules?</li>
+        <li>How do we avoid information fatigue as a board grows, and save the user from themselves?</li>
+        <li>How do we keep approval fatigue in check?</li>
+        <li>Does it hold up with a screen reader, and on small screens?</li>
+        <li>How cheap is each component to render in tokens? We didn’t need to look at it during the workshop. I would measure it next.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="orc-band orc-band--tight" aria-labelledby="orc-one">
+  <div class="orc-band__in" data-reveal>
+    <h2 class="orc-h2" id="orc-one">One more thing: how a component is chosen</h2>
+    <p class="orc-p orc-p--wide">Our original thinking about how components should be created. The agents return raw data. The UI skill never sees a picture, only the <strong>shape of the data</strong>: how many measures, what kind of axis, how many items. It reads that shape against the rules, and the match decides the component.</p>
+    <div class="au-morph" data-au-morph>
+    <div class="au-morph__tabs" role="tablist" aria-label="Example questions" data-morph-tabs></div>
+    <div class="au-morph__grid" data-morph-grid>
+      <article class="au-step" data-step="1"><p class="au-step__n">Input</p><p class="au-step__q" data-m-q></p><p class="au-step__hint">Assistant calls the agents that own the data.</p></article>
+      <article class="au-step" data-step="2"><p class="au-step__n">Raw data</p><div class="au-raw" data-m-raw></div><p class="au-step__hint">What the agents send back. Rows and numbers, nothing visual yet.</p></article>
+      <article class="au-step" data-step="3"><p class="au-step__n">Reading the shape</p><div class="au-shape" data-m-shape></div><ul class="au-rules" data-m-rules></ul><p class="au-chosen" data-m-chosen></p></article>
+      <article class="au-step au-step--out" data-step="4"><p class="au-step__n">Component</p><div class="au-out" data-m-out></div></article>
+    </div>
+    <div class="au-morph__bar" aria-hidden="true"><i data-m-progress></i></div>
+  </div>
+  </div>
+</section>
+
+<section class="orc-thanks" aria-label="Closing">
+  <p>Thanks for reading.</p>
+</section>
+
+<nav class="section case-nav-row" aria-label="Project navigation">
+  <a href="smartyard.html" class="case-nav-card case-nav-card--left"><span class="case-nav-dir">← Previous project</span><span class="case-nav-name">SmartYard</span></a>
+  <a href="index.html#work" class="case-nav-card case-nav-card--center"><span class="case-nav-dir">All work</span></a>
+  <a href="design-system.html" class="case-nav-card case-nav-card--right"><span class="case-nav-dir">Next project →</span><span class="case-nav-name">Design system</span></a>
+</nav>
+</main>
+<script src="js/main.js?v=responsive-theme-1" defer></script>
+<script src="js/agent-ui.js?v=11" defer></script>
+<script src="js/orchestrate.js?v=8" defer></script>
+</body>
+</html>

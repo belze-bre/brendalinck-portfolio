@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Live Board · component</title><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="css/ds.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/showcase.css?v=12">
+<style>
+html,body{height:auto!important;overflow:hidden!important;background:var(--bg)}
+body{padding:22px}
+.embed-answer .app{position:static!important;display:block!important;height:auto!important;width:100%}
+.embed-answer .side,.embed-answer .canvas{display:none!important}
+.embed-answer .chat{position:static!important;width:100%!important;border:0!important;background:transparent!important;display:block!important;height:auto!important}
+.embed-answer .chat-head,.embed-answer .composer,.embed-answer .grip,.embed-answer .rail,.embed-answer .batch,.embed-answer .chat-error{display:none!important}
+.embed-answer .chat-main{display:block!important;height:auto!important}
+.embed-answer .msgs{overflow:visible!important;height:auto!important;max-height:none!important;padding:0!important}
+.embed-answer .msg.ai *{pointer-events:none}
+.embed-answer .answer-comp>header>.icon-btn,.embed-answer .actions .icon-btn[aria-label="More"]{pointer-events:auto}
+.embed-answer .actions .icon-btn[aria-label="More"],.embed-answer .answer-comp>header>.icon-btn{cursor:pointer}
+.embed-freq,.embed-alert,.embed-answer{padding:0}
+.embed-showcase,.embed-states,.embed-build{padding:clamp(16px,3vw,40px)}
+body{padding:0}
+.embed-answer .sc{height:345px}.embed-answer .at-scroll{max-height:none}
+/* the case study shows finished components: no resize handles, no card menu, no frequency tag, no hover tooltips */
+.embed-showcase .rh,.embed-showcase .rb,.embed-states .rh,.embed-states .rb,.embed-showcase .card-tools .icon-btn,.embed-states .card-tools .icon-btn,.embed-showcase .card-foot{display:none!important}
+.embed-showcase .card *,.embed-states .card *{pointer-events:none}.embed-showcase .sc *,.embed-answer *{pointer-events:auto}
+.embed-showcase [data-tip]::after,.embed-states [data-tip]::after,.embed-showcase [data-tip]::before{display:none!important}
+.embed-showcase,html:has(body.embed-showcase){background:transparent!important}
+.embed-showcase{padding:8px 0 0}
+.cr-bar{color:#8a8a93}:root{--edge:max(clamp(20px,4vw,60px),calc((100vw - 1560px)/2 + clamp(20px,4vw,60px)))}
+.cr-track{cursor:grab;align-items:center;padding-left:var(--edge);padding-right:var(--edge);scroll-padding-left:var(--edge)}.cr-bar{padding:0 var(--edge)}.cr-track.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.cr-track img{-webkit-user-drag:none}.cr-btn{color:#8a8a93;border-color:rgba(138,138,147,.45)}.cr-btn:hover:not(:disabled){background:rgba(138,138,147,.16)}
+
+.bd-img{display:block;width:100%;max-width:720px;border-radius:14px;border:1px solid var(--line)}
+.mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.mas>.col{display:flex;flex-direction:column;gap:20px;min-width:0}.mas .card{grid-column:auto!important;width:100%}
+.st-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:28px 0;border-top:1px solid var(--line);align-items:start}.st-row:first-child{border-top:0;padding-top:0}.st-row:last-child{padding-bottom:0}
+.st-cell{display:flex;flex-direction:column;gap:12px;min-width:0}.st-cell .card{width:100%;grid-column:auto!important}
+.st-label{font-size:15px;color:var(--ink)}.st-label b{font-weight:600;letter-spacing:-.01em}
+/* building a component */
+.bd-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bd-tabs button{font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .12s}
+.bd-tabs button:hover{color:var(--ink);border-color:var(--mute)}.bd-tabs button:active{transform:scale(.97)}
+.bd-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.bd-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bd-cap{margin:0 0 16px;color:var(--mute);font-size:14px;min-height:1.4em}
+.bd-stage{max-width:720px}.bd-stage.in>*{animation:bdIn .3s ease both}@keyframes bdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bd-chat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bd-chat .actions .btn.sm:not(.acc),.bd-chat .actions [aria-label*="ownload"]{display:none}
+.bd-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}.bd-k{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.bd-pop{border:1px solid var(--line);border-radius:16px;background:var(--surface2);padding:16px 16px 18px;box-shadow:var(--shadow)}
+/* update frequency: two states of the editor, side by side, on a soft glow */
+.embed-freq{padding:0}
+.fq-stage{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding:56px clamp(24px,5vw,72px);border-radius:28px;overflow:hidden;
+  background:radial-gradient(60% 80% at 20% 10%,rgba(139,124,246,.28),transparent 60%),radial-gradient(60% 80% at 90% 100%,rgba(56,189,248,.18),transparent 62%),#101014}
+.print .fq-stage{border-radius:0;min-height:100vh;align-content:center}
+.fq-one{grid-template-columns:minmax(0,520px);justify-content:center}
+.fq-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fq-k{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9A9AA3}
+.fq-panel{border:1px solid var(--accLine);border-radius:20px;background:var(--surface2);box-shadow:0 0 0 5px var(--accBg),0 40px 80px -30px rgba(0,0,0,.8);padding:6px 0 8px}
+.fq-panel{display:flex;flex-direction:column;flex:1}.fq-panel .p-head{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:18px 22px 4px}.fq-panel .p-foot{margin-top:auto}.fq-panel .p-head b{font-size:17px;letter-spacing:-.01em}.fq-panel .p-head .mute{font-size:12.5px}
+.fq-panel .p-sec{padding:16px 22px 18px}
+.fq-panel .p-foot{padding:14px 22px 8px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.fq-note{margin:0;padding:2px 22px 12px;font-size:13px;color:var(--good);min-height:1.5em;text-align:right}
+.fq-cap{margin:0;font-size:14px;line-height:1.5;color:#9A9AA3;max-width:42ch}
+@media(max-width:900px){.fq-stage{grid-template-columns:1fr;padding:28px 20px}.mas{grid-template-columns:1fr}}
+.embed-alert .alert-card{margin:0;border:0;border-radius:0;max-width:none;padding:26px 30px;background:var(--surface)}
+</style>
+</head>
+<body class="embed-answer">
+<div class="app p-split" id="app"><aside class="side" id="side"></aside><main class="canvas" id="canvas"></main><aside class="chat" id="chat" data-mode="default"></aside></div>
+<div id="root"></div><div id="toasts" aria-live="polite"></div>
+<script type="module" src="js/embed.js?v=9"></script>
+</body></html>

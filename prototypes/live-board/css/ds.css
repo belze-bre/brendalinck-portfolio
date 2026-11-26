@@ -1,0 +1,77 @@
+/* Bike Live Board — design system (tokens + base components). Dark is the default theme. */
+:root{color-scheme:dark;
+  --bg:#0E0E10;--nav:#121214;--navAct:#1E1E24;--panel:#121214;--surface:#16161A;--surface2:#1B1B20;
+  --line:#26262C;--line2:#34343C;--ink:#ECECEF;--mute:#9A9AA3;--faint:#6A6A73;--chip:#202026;
+  --good:#4ADE80;--warn:#F5B544;--bad:#F87171;--acc:#8B7CF6;--accBg:#241F44;--accInk:#B8AEFF;--accLine:#3B3470;
+  --goodBg:rgba(74,222,128,.12);--warnBg:rgba(245,181,68,.14);--badBg:rgba(248,113,113,.14);
+  --onInk:#0E0E10;--shadow:0 12px 40px rgba(0,0,0,.45);
+  --c1:#8B7CF6;--c2:#38BDF8;--c3:#34D399;--c4:#F59E0B;
+  --font:Geist,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:Geist,Inter,ui-sans-serif,system-ui,sans-serif;
+}
+:root[data-theme="light"]{color-scheme:light;
+  --bg:#F6F6F4;--nav:#FBFBF9;--navAct:#EDEDE9;--panel:#FFFFFF;--surface:#FFFFFF;--surface2:#FAFAF8;
+  --line:#E7E7E3;--line2:#D5D5CF;--ink:#18181B;--mute:#6B6B73;--faint:#9A9AA1;--chip:#F1F1EE;
+  --good:#1F7A4D;--warn:#A86A00;--bad:#C2410C;--acc:#5B4FE0;--accBg:#EEEDFD;--accInk:#4F46E5;--accLine:#D9D6FA;
+  --goodBg:rgba(31,122,77,.1);--warnBg:rgba(168,106,0,.1);--badBg:rgba(194,65,12,.1);
+  --onInk:#FFFFFF;--shadow:0 12px 40px rgba(20,20,30,.14);
+  --c1:#5B4FE0;--c2:#0284C7;--c3:#059669;--c4:#D97706;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--faint)}
+.btn.pri{background:var(--ink);color:var(--onInk);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.ghost{border-color:transparent;background:none;color:var(--mute)}.btn.ghost:hover{background:var(--chip);color:var(--ink)}
+.btn.sm{padding:3px 8px;font-size:11.5px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.icon-btn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mute);position:relative}
+.icon-btn:hover{background:var(--chip);color:var(--ink)}
+.icon-btn.on{background:var(--accBg);color:var(--accInk)}
+/* chips, badges */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:500;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--accLine);background:var(--accBg);color:var(--accInk)}
+.chip.on{background:var(--accBg);border-color:var(--accLine);color:var(--accInk)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500;background:var(--chip);color:var(--mute);white-space:nowrap}
+.badge .ic{width:12px;height:12px;stroke-width:2}
+.badge.ok{background:var(--goodBg);color:var(--good)}.badge.warn{background:var(--warnBg);color:var(--warn)}
+.badge.bad{background:var(--badBg);color:var(--bad)}.badge.info{background:var(--accBg);color:var(--accInk)}
+.kbd{font:11px/1 var(--font);padding:2px 5px;border-radius:5px;border:1px solid var(--line2);color:var(--mute)}
+/* menu / popover / tooltip / toast */
+.menu{position:absolute;z-index:40;min-width:200px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:5px;animation:pop .15s ease both}
+.menu button{display:flex;align-items:center;gap:9px;width:100%;padding:7px 9px;border-radius:8px;text-align:left;font-size:12.5px}
+.menu button:hover{background:var(--chip)}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:var(--ink);color:var(--onInk);font-size:11px;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:60;pointer-events:none}
+[data-tip-left]:hover::after{left:auto;right:calc(100% + 6px);bottom:50%;transform:translateY(50%)}
+#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:90}
+.toast{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--onInk);padding:10px 14px;border-radius:11px;box-shadow:var(--shadow);font-size:12.5px;animation:pop .2s ease both}
+.toast button{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* skeleton / spinner */
+.skeleton{border-radius:8px;background:linear-gradient(90deg,var(--chip),var(--line),var(--chip));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.spin{width:14px;height:14px;border:2px solid var(--accLine);border-top-color:var(--acc);border-radius:99px;animation:rot .8s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* form bits */
+.seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--chip);gap:2px}
+.seg button{padding:4px 10px;border-radius:7px;font-size:12px;color:var(--mute);font-weight:500}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+/* data table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-size:11px;font-weight:500;color:var(--faint);text-align:left;padding:6px 8px;white-space:nowrap}
+.tbl td{padding:7px 8px;border-top:1px solid var(--line);color:var(--mute)}
+.tbl td:first-child{color:var(--ink);font-weight:500}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

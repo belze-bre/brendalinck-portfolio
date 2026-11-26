@@ -1,0 +1,98 @@
+/* Components built for the portfolio case. Same tokens as the prototype. */
+.sc-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--chip);border:1px solid var(--line);gap:2px}
+.sc-seg button{font:inherit;font-size:12.5px;font-weight:500;color:var(--mute);padding:5px 12px;border-radius:7px;cursor:pointer;transition:background .18s ease,color .18s ease}
+.sc-seg button:hover{color:var(--ink)}
+.sc-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sc-seg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.sc-next{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px}
+.sc-next__k{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}.sc-next .mute{flex:1;min-width:160px}
+/* attendees */
+.at-bar{display:flex;flex-wrap:wrap;gap:6px}
+.at-chip{font:inherit;display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:12.5px;cursor:pointer;transition:border-color .18s,background .18s,color .18s,transform .12s}
+.at-chip b{font-weight:500}.at-chip span{font-variant-numeric:tabular-nums;color:var(--faint)}
+.at-chip:hover{border-color:var(--mute);color:var(--ink)}.at-chip:active{transform:scale(.97)}
+.at-chip.on{background:var(--accBg);border-color:var(--accLine);color:var(--accInk)}.at-chip.on span{color:var(--accInk)}
+.at-chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.at-seg{display:flex;gap:3px;height:6px}.at-seg i{border-radius:3px}
+.at-scroll{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.at-scroll .tbl{margin:0}.at-scroll thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+.at-name{font-weight:500;color:var(--ink);white-space:nowrap}
+.at-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+/* hotels */
+.ho-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ho-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;animation:scIn .35s ease both}
+.ho-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--chip)}
+.ho-body{padding:12px;display:flex;flex-direction:column;gap:6px}
+.ho-top{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.ho-top b{font-weight:600;font-size:13.5px;line-height:1.25}
+.ho-sub{display:inline-flex;align-items:center;gap:5px;font-size:12px}.ho-sub .ic{fill:currentColor;stroke:none}
+.ho-meta{display:flex;gap:18px;margin:4px 0 0}.ho-meta div{display:flex;flex-direction:column;gap:1px}.ho-meta dt{font-size:11px;color:var(--faint)}.ho-meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.ho-th{width:44px;height:32px;border-radius:7px;object-fit:cover;flex:none}.ho-list td .who{gap:12px}
+@media(max-width:700px){.ho-cards{grid-template-columns:1fr}}
+/* weather */
+.wx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wx-tile{position:relative}.wx-ic{width:30px;height:30px;color:var(--warn);margin-bottom:4px}
+/* arrivals */
+.ar-list{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.ar-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}.ar-row:first-child{border-top:0}
+.ar-t{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}.ar-n{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ar-c{font-size:12px}
+/* catering */
+.ct-rows{display:flex;flex-direction:column;gap:2px}
+.ct-row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:2px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ct-row:first-child{border-top:0}
+.ct-l{display:flex;flex-direction:column;gap:2px}.ct-l b{font-weight:600;font-size:13.5px}.ct-sub{font-size:12px}
+.ct-in{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:0 10px;height:36px;transition:border-color .18s,box-shadow .18s}
+.ct-in:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--accBg)}.ct-in span{color:var(--faint)}
+.ct-in input{all:unset;width:100%;font:inherit;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.ct-range{grid-column:1/-1;font-size:11.5px;min-height:1.3em}.ct-range.bad{color:var(--bad,#e5484d)}
+.ct-sum{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.ct-bar{height:8px;border-radius:6px;background:var(--chip);overflow:hidden}.ct-bar i{display:block;height:100%;background:var(--c1);border-radius:6px;transition:width .35s ease}.ct-bar i.over{background:var(--bad,#e5484d)}
+.ct-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}.ct-line .mute{flex:1;min-width:140px}.ct-total{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}
+@keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ho-card{animation:none}.ct-bar i,.at-chip,.sc-seg button{transition:none}}
+
+/* attendees: fixed size, grouped by region, the table scrolls inside */
+.sc.at{display:flex;flex-direction:column}
+.at-body{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.at-body .at-scroll{flex:1;min-height:0;max-height:none}
+.at-group th{position:static;text-align:left;font-weight:500;background:var(--surface2)!important;color:var(--mute);font-size:12px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.at-group th b{color:var(--ink);font-weight:600}
+.at-scroll thead th{top:0}
+/* catering: out-of-range input goes red while the person is still editing */
+.ct-in.alert{border-color:var(--bad,#e5484d);box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.ct-in.alert input,.ct-in.alert span{color:var(--bad,#e5484d)}
+.ct-range.bad{font-weight:600}
+.st-refresh .spin{width:10px;height:10px;border-width:1.5px}
+
+.sc.at{height:345px}
+
+/* attendees: regions are groups inside the list, collapsed by default */
+.sc.at .card-head{padding-bottom:0}
+.at-group td{padding:0!important;background:var(--surface2);border-top:1px solid var(--line)}
+.at-group:first-child td{border-top:0}
+.at-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--ink);transition:background .15s}
+.at-tog:hover{background:var(--chip)}.at-tog:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.at-tog b{font-weight:600}.at-tog .mute{margin-left:auto;font-size:12px}.at-tog svg{flex:none;color:var(--mute)}
+.at-dot{width:8px;height:8px;border-radius:3px;flex:none}
+.at-row td{border-top:1px solid var(--line)}
+/* catalogue carousel */
+.cr-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:13px;color:var(--mute)}
+.cr-label{font-variant-numeric:tabular-nums}
+.cr-btns{display:inline-flex;gap:8px}
+.cr-btn{all:unset;box-sizing:border-box;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s,transform .12s}
+.cr-btn:hover:not(:disabled){background:var(--chip);border-color:var(--mute)}.cr-btn:active:not(:disabled){transform:scale(.94)}
+.cr-btn:disabled{opacity:.35;cursor:default}.cr-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cr-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:2px 2px 14px;scrollbar-width:thin;outline:0}
+.cr-track:focus-visible{box-shadow:0 0 0 2px var(--acc);border-radius:14px}
+.cr-slide{flex:0 0 min(440px,86vw);scroll-snap-align:start;min-width:0}
+.cr-slide .card{width:100%;grid-column:auto!important}
+.embed-showcase{padding:20px clamp(16px,2.4vw,28px)}
+.bd-card{max-width:560px}
+.bd-card .card *{pointer-events:none}.bd-card .rh,.bd-card .rb,.bd-card .card-tools .icon-btn{display:none!important}
+@media(prefers-reduced-motion:reduce){.cr-btn{transition:none}.at-tog{transition:none}}
+.cr-slide .card{max-height:640px;overflow:auto;scrollbar-width:thin}
+
+/* attendees fit a 590px box without cropping */
+.at-scroll .tbl{table-layout:fixed;width:100%}
+.at-scroll .tbl th,.at-scroll .tbl td{padding-left:10px;padding-right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.at-scroll .tbl th:nth-child(1){width:25%}.at-scroll .tbl th:nth-child(2){width:19%}.at-scroll .tbl th:nth-child(3){width:30%}.at-scroll .tbl th:nth-child(4){width:11%}.at-scroll .tbl th:nth-child(5){width:15%}
+.at-tog{padding:9px 10px}
